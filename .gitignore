@@ -1,0 +1,12 @@
+# Secrets
+.env
+*.key
+*.pem
+wallet.json
+keystore*
+*.secret
+
+# Runtime
+__pycache__/
+*.pyc
+.DS_Store

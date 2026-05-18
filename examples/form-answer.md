@@ -1,0 +1,7 @@
+# Form Answer Draft
+
+I built an agent-driven operations hub using Hermes Agent and OpenClaw-style skills. The core problem is that a solo operator has to monitor many dashboards, testnet tasks, cron jobs, GitHub artifacts, and VPS workflows manually. My project turns those repeated tasks into agent workflows with memory, skill routing, scheduled monitoring, and human-in-the-loop safety.
+
+The core logic flow is: a user request or cron trigger enters Hermes Agent, the intent router loads the matching markdown skill, the agent inspects the current state with tools, executes safe steps automatically, and stops for human approval when the action is sensitive. For example, the Axis Robotics monitor runs on a schedule, detects new active tasks, and reports task IDs, slot usage, and success rates back to Telegram. For Web3/testnet work, the agent uses only public wallet addresses, completes non-wallet actions, and leaves transaction signing to the human.
+
+The workflow uses long-chain reasoning across multiple steps: understand the goal, load the right skill, inspect state, act, verify, summarize, and preserve reusable lessons. It also supports multi-agent collaboration: one agent can research, another can build files/scripts, and another can review safety. The impact is that routine operations become auditable, repeatable, and much faster while still keeping risky actions under human control.
